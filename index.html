@@ -127,6 +127,7 @@ a:hover { color: var(--accent); text-decoration-color: currentColor; }
 img { max-width: 100%; }
 .wrap { max-width: 1088px; margin: 0 auto; padding: 0 16px; }
 .skip { position: absolute; left: -9999px; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .skip:focus { left: 16px; top: 12px; background: var(--bg); padding: 6px 10px; z-index: 10; }
 section { scroll-margin-top: 24px; }
 
@@ -192,7 +193,8 @@ h2 { font: 600 clamp(28px, 3.6vw, 36px)/1.2 var(--font-display); color: var(--in
 
 /* featured animation */
 .featured { margin: 56px 0 0; }
-.feature { display: block; max-width: 824px; background: var(--frame); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.featured figure { margin: 0; }
+.feature { display: block; width: 100%; max-width: 824px; height: auto; background: var(--frame); border: 1px solid var(--line); border-radius: 12px; }
 .feature img { width: 100%; height: auto; display: block; }
 .feature-cap { margin: 10px 0 0; max-width: 824px; font-size: 15px; color: var(--faint); }
 .feature-cap b { color: var(--ink); font-weight: 600; }
@@ -260,7 +262,9 @@ summary:hover { color: var(--ink); }
 .bib pre { margin: 0; padding: 14px 16px; background: var(--soft); border: 1px solid var(--line); border-radius: 8px; font: 12.5px/1.55 var(--font-mono); color: var(--ink); overflow-x: auto; }
 .bib button { position: absolute; top: 8px; right: 8px; font: 500 12.5px var(--font-body); padding: 3px 10px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
 .bib button:hover { border-color: var(--faint); }
-.note { margin: 6px 0 0; font-size: 13.5px; color: var(--faint); }
+.note { margin: 6px 0 0; font-size: 13.5px; color: var(--faint); scroll-margin-top: 80px; }
+.authors a.eq { color: var(--ink); text-decoration: none; padding: 0 1px; }
+.authors a.eq:hover, .authors a.eq:focus-visible { color: var(--accent); text-decoration: underline; }
 
 /* education */
 .timeline { list-style: none; margin: 0; padding: 0; }
@@ -285,6 +289,7 @@ summary:hover { color: var(--ink); }
 
 footer .bar { margin-top: 44px; padding: 20px 0 44px; border-top: 1px solid var(--line); font-size: 14px; color: var(--faint); }
 footer p { margin: 0; }
+footer p + p { margin-top: 6px; }
 footer ul { display: flex; flex-wrap: wrap; gap: 6px 18px; list-style: none; margin: 12px 0 0; padding: 0; }
 
 @media (max-width: 900px) {
@@ -377,10 +382,13 @@ footer ul { display: flex; flex-wrap: wrap; gap: 6px 18px; list-style: none; mar
   </section>
 
   <section class="featured" aria-label="SPOT in action">
-    <a class="feature" href="https://eliezershlomi.com/SPOT-dLLM/">
-      <img src="assets/spot-replay.gif" width="824" height="396" alt="Recorded replay of four decoders on one GSM8K prompt: SPOT finishes in 68 model passes, against 275 for standard decoding.">
-    </a>
-    <p class="feature-cap"><b>SPOT in action.</b> A recorded replay of four decoders on one GSM8K prompt: SPOT finishes in 68 model passes, against 275 for standard decoding. <a href="https://eliezershlomi.com/SPOT-dLLM/">Project page</a></p>
+    <figure>
+      <video class="feature" id="spot-video" muted loop playsinline controls preload="metadata" width="824" height="396" poster="assets/spot-replay-poster.png" aria-describedby="spot-video-cap">
+        <source src="assets/spot-replay.mp4" type="video/mp4">
+        <img src="assets/spot-replay-poster.png" width="824" height="396" alt="A recorded replay of four decoders on one GSM8K prompt: SPOT finishes in 68 model passes, against 275 for standard decoding.">
+      </video>
+      <figcaption class="feature-cap" id="spot-video-cap"><b>SPOT in action.</b> A recorded replay of four decoders on one GSM8K prompt: SPOT finishes in 68 model passes, against 275 for standard decoding. <a href="https://eliezershlomi.com/SPOT-dLLM/" aria-label="SPOT project page">Project page</a></figcaption>
+    </figure>
   </section>
 
   <section id="news" aria-labelledby="news-h">
@@ -402,22 +410,22 @@ footer ul { display: flex; flex-wrap: wrap; gap: 6px 18px; list-style: none; mar
       <a class="thumb" href="https://eliezershlomi.com/SPOT-dLLM/" tabindex="-1" aria-hidden="true"><img src="assets/spot-method.webp" width="960" height="381" loading="lazy" alt=""></a>
       <div>
         <h3><a href="https://eliezershlomi.com/SPOT-dLLM/">On the SPOT: Enhancing Speculative Decoding for Diffusion Language Models via Commit-Order Prediction</a></h3>
-        <p class="authors" data-fold><span class="au"><b>Eliezer Shlomi</b>*, </span><span class="au"><a href="https://scholar.google.co.il/citations?user=7OSo8DkAAAAJ&amp;hl=en" target="_blank" rel="noopener">Eliron Rahimi</a>*, </span><span class="au"><a href="https://www.cs.technion.ac.il/~mendlson/" target="_blank" rel="noopener">Avi Mendelson</a>, </span><span class="au"><a href="https://chaimbaskin.bgu.ac.il/" target="_blank" rel="noopener">Chaim Baskin</a></span></p>
+        <p class="authors" data-fold><span class="au"><b>Eliezer Shlomi</b><a class="eq" href="#equal-note" aria-label="equal contribution">*</a>, </span><span class="au"><a href="https://scholar.google.co.il/citations?user=7OSo8DkAAAAJ&amp;hl=en" target="_blank" rel="noopener">Eliron Rahimi</a><a class="eq" href="#equal-note" aria-label="equal contribution">*</a>, </span><span class="au"><a href="https://www.cs.technion.ac.il/~mendlson/" target="_blank" rel="noopener">Avi Mendelson</a>, </span><span class="au"><a href="https://chaimbaskin.bgu.ac.il/" target="_blank" rel="noopener">Chaim Baskin</a></span></p>
         <div class="badges"><span class="badge">arXiv 2026</span><span class="badge outline">Co-first author</span></div>
         <p class="summary">SPOT predicts where a diffusion language model commits next, and the model verifies a whole tree of drafts in one pass: up to 6.8× fewer model passes and 3.2× the throughput of standard decoding, exact at any temperature.</p>
         <p class="links">
-          <a href="https://arxiv.org/abs/2610.22543" target="_blank" rel="noopener">arXiv</a>
-          <a href="https://arxiv.org/pdf/2610.22543" target="_blank" rel="noopener">PDF</a>
-          <a href="https://eliezershlomi.com/SPOT-dLLM/">Project page</a>
-          <a href="https://github.com/Eliezer318/SPOT-dLLM" target="_blank" rel="noopener">Code</a>
-          <a href="https://huggingface.co/EliezerS/SPOT-dLLM" target="_blank" rel="noopener">Drafters</a>
+          <a href="https://arxiv.org/abs/2610.22543" target="_blank" rel="noopener" aria-label="SPOT on arXiv">arXiv</a>
+          <a href="https://arxiv.org/pdf/2610.22543" target="_blank" rel="noopener" aria-label="SPOT paper (PDF)">PDF</a>
+          <a href="https://eliezershlomi.com/SPOT-dLLM/" aria-label="SPOT project page">Project page</a>
+          <a href="https://github.com/Eliezer318/SPOT-dLLM" target="_blank" rel="noopener" aria-label="SPOT code">Code</a>
+          <a href="https://huggingface.co/EliezerS/SPOT-dLLM" target="_blank" rel="noopener" aria-label="SPOT drafters on Hugging Face">Drafters</a>
         </p>
         <details class="abs">
-          <summary>Abstract</summary>
+          <summary>Abstract<span class="sr-only"> of SPOT</span></summary>
           <p>Diffusion language models (DLMs) promise parallel text generation, but in practice face an unresolved speed-quality trade-off. Exact decoding fills in only one masked position per model pass, while faster multi-token decoding schemes are lossy. Speculative decoding is the standard lossless acceleration for autoregressive models. However, it does not transfer directly to DLMs, which must choose both what to generate and where. We show that this order is the missing piece: the model's own predictions from the previous pass already give the right token at over 90% of positions, but not which position comes next. We introduce Speculating Positions Order Trajectory (SPOT), a 0.62M-parameter model that reads only the target's output distributions, predicts this order and proposes a tree of candidate continuations, which the target verifies in a single pass by state equality. Coupled-noise match, which shares Gumbel noise between drafter and target, keeps this verification exact at any temperature. This approach also inspired us to introduce SPOT-Sets for dynamic threshold decoding, where a pass commits several positions: SPOT-Sets drafts whole commit sets together with their tokens. Our comprehensive experiments show that SPOT cuts target passes by up to 6.8× and reaches up to 3.4× the throughput of standard decoding on SDAR-8B, matching or beating the calibrated and training-free drafting baselines in every task and budget at T = 0 and T = 1. In addition, we show that SPOT's learned drafter transfers across models, demonstrating successful transfer across six different DLMs; with a light calibration, the SPOT-Sets drafter transfers as well. On top of dynamic threshold decoding, SPOT-Sets improves the throughput of SDAR-8B by 59% on average over the threshold decoder alone.</p>
         </details>
         <details>
-          <summary>BibTeX</summary>
+          <summary>BibTeX<span class="sr-only"> of SPOT</span></summary>
           <div class="bib"><pre>@article{shlomi2026spot,
   title         = {On the {SPOT}: Enhancing Speculative Decoding for Diffusion Language Models via Commit-Order Prediction},
   author        = {Shlomi, Eliezer and Rahimi, Eliron and Mendelson, Avi and Baskin, Chaim},
@@ -428,7 +436,7 @@ footer ul { display: flex; flex-wrap: wrap; gap: 6px 18px; list-style: none; mar
   archivePrefix = {arXiv},
   primaryClass  = {cs.LG},
   url           = {https://arxiv.org/abs/2610.22543}
-}</pre><button type="button" data-copy>Copy</button></div>
+}</pre><button type="button" data-copy aria-label="Copy the BibTeX of SPOT">Copy</button></div>
         </details>
       </div>
     </article>
@@ -437,28 +445,28 @@ footer ul { display: flex; flex-wrap: wrap; gap: 6px 18px; list-style: none; mar
       <a class="thumb" href="https://embedplan.github.io/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/embedplan-latent.webp" width="646" height="288" loading="lazy" alt=""></a>
       <div>
         <h3><a href="https://embedplan.github.io/" target="_blank" rel="noopener">Textual Planning with Explicit Latent Transitions</a></h3>
-        <p class="authors" data-fold><span class="au"><b>Eliezer Shlomi</b>*, </span><span class="au"><a href="https://scholar.google.com/citations?user=Ok_7M80AAAAJ" target="_blank" rel="noopener">Ido Levy</a>*, </span><span class="au"><a href="https://eilamshapira.com/" target="_blank" rel="noopener">Eilam Shapira</a>, </span><span class="au"><a href="https://ctpelok77.github.io/" target="_blank" rel="noopener">Michael Katz</a>, </span><span class="au">Guy Uziel, </span><span class="au">Segev Shlomov, </span><span class="au">Nir Mashkif, </span><span class="au"><a href="https://roireichart.com/" target="_blank" rel="noopener">Roi Reichart</a>, </span><span class="au"><a href="https://sarahk.cs.technion.ac.il/" target="_blank" rel="noopener">Sarah Keren</a></span></p>
+        <p class="authors" data-fold><span class="au"><b>Eliezer Shlomi</b><a class="eq" href="#equal-note" aria-label="equal contribution">*</a>, </span><span class="au"><a href="https://scholar.google.com/citations?user=Ok_7M80AAAAJ" target="_blank" rel="noopener">Ido Levy</a><a class="eq" href="#equal-note" aria-label="equal contribution">*</a>, </span><span class="au"><a href="https://eilamshapira.com/" target="_blank" rel="noopener">Eilam Shapira</a>, </span><span class="au"><a href="https://ctpelok77.github.io/" target="_blank" rel="noopener">Michael Katz</a>, </span><span class="au">Guy Uziel, </span><span class="au">Segev Shlomov, </span><span class="au">Nir Mashkif, </span><span class="au"><a href="https://roireichart.com/" target="_blank" rel="noopener">Roi Reichart</a>, </span><span class="au"><a href="https://sarahk.cs.technion.ac.il/" target="_blank" rel="noopener">Sarah Keren</a></span></p>
         <div class="badges"><span class="badge">arXiv 2026</span><span class="badge outline">Co-first author</span></div>
         <p class="summary">EmbedPlan learns a transition model on top of frozen LLM text embeddings. It predicts the next state in about 0.17 ms instead of about 1.9 s for an LLM call, and ranks the true next state in the top 5 of 128 candidates 99.7% of the time on held-out transitions of seen problems.</p>
         <p class="links">
-          <a href="https://arxiv.org/abs/2602.04557" target="_blank" rel="noopener">arXiv</a>
-          <a href="https://arxiv.org/pdf/2602.04557" target="_blank" rel="noopener">PDF</a>
-          <a href="https://embedplan.github.io/" target="_blank" rel="noopener">Project page</a>
-          <a href="https://github.com/EmbedPlan/EmbedPlan" target="_blank" rel="noopener">Code</a>
+          <a href="https://arxiv.org/abs/2602.04557" target="_blank" rel="noopener" aria-label="EmbedPlan on arXiv">arXiv</a>
+          <a href="https://arxiv.org/pdf/2602.04557" target="_blank" rel="noopener" aria-label="EmbedPlan paper (PDF)">PDF</a>
+          <a href="https://embedplan.github.io/" target="_blank" rel="noopener" aria-label="EmbedPlan project page">Project page</a>
+          <a href="https://github.com/EmbedPlan/EmbedPlan" target="_blank" rel="noopener" aria-label="EmbedPlan code">Code</a>
         </p>
         <details class="abs">
-          <summary>Abstract</summary>
+          <summary>Abstract<span class="sr-only"> of EmbedPlan</span></summary>
           <p>Planning requires a transition model that predicts how each action changes the current state. When a large language model (LLM) plays this role, every next state is generated token by token, which makes searching over many possible futures slow and expensive. Existing alternatives either still query an LLM at every step or require a symbolic model of the domain. We propose EmbedPlan, a transition model built on frozen text embeddings: it embeds natural language descriptions of the state and the action with a frozen LLM, predicts the embedding of the next state with a lightweight learned network, and returns the closest real state. Because this network can be trained on top of any encoder, EmbedPlan also provides a controlled way to compare text representations for learning transitions. We evaluate it on 9 classical planning domains, under six settings that hold out progressively more of the data, from transitions to entire domains, and against baselines ranging from predicting no change to learning symbolic action rules. On planning problems seen during training, EmbedPlan almost always ranks the true next state among its top five guesses, still does so for most queries even when every observed state is a candidate, and retains 92-99% of its single-step accuracy when predicting several steps ahead from its own outputs. Given the same candidate states as GPT-5.4, it picks the true next state more often while taking about 0.17 ms per transition with cached embeddings. Accuracy is lower on unseen problems and near chance on unseen domains, and the controlled comparison traces this limit to the state representation rather than to the learned transition.</p>
         </details>
         <details>
-          <summary>BibTeX</summary>
+          <summary>BibTeX<span class="sr-only"> of EmbedPlan</span></summary>
           <div class="bib"><pre>@article{shlomi2026textual,
   title   = {Textual Planning with Explicit Latent Transitions},
   author  = {Shlomi, Eliezer and Levy, Ido and Shapira, Eilam and Katz, Michael and Uziel, Guy
              and Shlomov, Segev and Mashkif, Nir and Reichart, Roi and Keren, Sarah},
   journal = {arXiv preprint arXiv:2602.04557},
   year    = {2026}
-}</pre><button type="button" data-copy>Copy</button></div>
+}</pre><button type="button" data-copy aria-label="Copy the BibTeX of EmbedPlan">Copy</button></div>
         </details>
       </div>
     </article>
@@ -471,15 +479,15 @@ footer ul { display: flex; flex-wrap: wrap; gap: 6px 18px; list-style: none; mar
         <div class="badges"><span class="badge">LM4Plan (AAAI-2025)</span></div>
         <p class="summary">States and actions are embedded in a structured feature space and a shallow neural network serves as the transition function, so planning runs in the latent space without frequent LLM calls.</p>
         <p class="links">
-          <a href="https://openreview.net/forum?id=SPRYlWKaPj" target="_blank" rel="noopener">OpenReview</a>
-          <a href="https://openreview.net/pdf?id=SPRYlWKaPj" target="_blank" rel="noopener">PDF</a>
+          <a href="https://openreview.net/forum?id=SPRYlWKaPj" target="_blank" rel="noopener" aria-label="Transition function prediction on OpenReview">OpenReview</a>
+          <a href="https://openreview.net/pdf?id=SPRYlWKaPj" target="_blank" rel="noopener" aria-label="Transition function prediction paper (PDF)">PDF</a>
         </p>
         <details class="abs">
-          <summary>Abstract</summary>
+          <summary>Abstract<span class="sr-only"> of Transition function prediction</span></summary>
           <p>Large Language Models (LLMs) excel in natural language processing tasks but face significant challenges in classical planning, where accurate and feasible transitions between states are required. This work presents a novel approach that embeds states and actions into a structured feature space, using a shallow neural network as a transition function. By performing planning in the latent space, the method significantly reduces the computational cost associated with frequent LLM calls while retaining logical consistency. We evaluate this framework as a classifier and demonstrate promising results in state transition prediction and planning tasks across natural language-described domains. The approach offers insights into efficient and scalable LLM-based planning, bridging the gap between natural language understanding and practical planning systems.</p>
         </details>
         <details>
-          <summary>BibTeX</summary>
+          <summary>BibTeX<span class="sr-only"> of Transition function prediction</span></summary>
           <div class="bib"><pre>@inproceedings{shlomi2025transition,
   title     = {Transition Function Prediction in {AI} Planning Using {LLMs}},
   author    = {Shlomi, Eliezer and Azran, Guy and Shapira, Eilam and Nahum, Omer and Uziel, Guy
@@ -487,11 +495,11 @@ footer ul { display: flex; flex-wrap: wrap; gap: 6px 18px; list-style: none; mar
   booktitle = {LM4Plan (AAAI-2025)},
   year      = {2025},
   url       = {https://openreview.net/forum?id=SPRYlWKaPj}
-}</pre><button type="button" data-copy>Copy</button></div>
+}</pre><button type="button" data-copy aria-label="Copy the BibTeX of Transition function prediction">Copy</button></div>
         </details>
       </div>
     </article>
-    <p class="note">* Equal contribution.</p>
+    <p class="note" id="equal-note">* Equal contribution.</p>
   </section>
 
   <section id="experience" aria-labelledby="experience-h">
@@ -508,12 +516,12 @@ footer ul { display: flex; flex-wrap: wrap; gap: 6px 18px; list-style: none; mar
         <span class="when">2018 to 2026</span>
       </li>
       <li>
-        <span class="mark mono" aria-hidden="true">WIS</span>
+        <span class="mark"><img src="assets/logos/weizmann.svg" width="115" height="92" alt=""></span>
         <div><h3><a href="https://www.weizmann.ac.il/" target="_blank" rel="noopener">Weizmann Institute of Science</a></h3><p>Summer research intern</p></div>
         <span class="when">2022</span>
       </li>
       <li>
-        <span class="mark mono" aria-hidden="true">intel</span>
+        <span class="mark"><img src="assets/logos/intel.svg" width="395" height="156" alt=""></span>
         <div><h3><a href="https://www.intel.com/" target="_blank" rel="noopener">Intel</a></h3><p>Data analyst (part-time)</p></div>
         <span class="when">2021 to 2022</span>
       </li>
@@ -529,6 +537,7 @@ footer ul { display: flex; flex-wrap: wrap; gap: 6px 18px; list-style: none; mar
 <footer>
   <div class="wrap"><div class="bar">
     <p>Eliezer Shlomi. Last updated November 2026.</p>
+    <p class="a11y">Found an accessibility problem on this page? Email <a href="mailto:eliezershlomi0x@gmail.com">eliezershlomi0x@gmail.com</a>.</p>
   </div></div>
 </footer>
 <script>
@@ -614,10 +623,27 @@ document.querySelectorAll(".authors[data-fold]").forEach(function (p) {
   au[2].parentNode.insertBefore(wrap, au[3]);
   b.addEventListener("click", function () { hide.forEach(function (s) { s.hidden = false; }); wrap.remove(); });
 });
+(function () {
+  // the SPOT replay plays by itself only when the visitor has not asked for reduced motion; controls always show
+  var v = document.getElementById("spot-video");
+  if (!v) return;
+  var mq;
+  try { mq = matchMedia("(prefers-reduced-motion: reduce)"); } catch (e) { return; }
+  function apply() {
+    if (mq.matches) { v.autoplay = false; v.pause(); }
+    else { v.autoplay = true; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+  }
+  apply();
+  if (mq.addEventListener) mq.addEventListener("change", apply);
+})();
 document.querySelectorAll("[data-copy]").forEach(function (b) {
+  var label = b.getAttribute("aria-label");
   b.addEventListener("click", function () {
     var text = b.parentNode.querySelector("pre").textContent;
-    var done = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1500); };
+    var done = function () {
+      b.textContent = "Copied"; b.setAttribute("aria-label", "Copied");
+      setTimeout(function () { b.textContent = "Copy"; if (label) b.setAttribute("aria-label", label); }, 1500);
+    };
     try { navigator.clipboard.writeText(text).then(done, function () {}); } catch (e) {}
   });
 });
